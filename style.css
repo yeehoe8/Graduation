@@ -1,0 +1,159 @@
+/* General body styling for context */
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f9;
+}
+
+/* Style for the clickable link */
+#openModalLink {
+    display: inline-block;
+    padding: 15px 30px;
+    background-color: #4CAF50; 
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 1.2em;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+#openModalLink:hover {
+    background-color: #45a049;
+}
+
+/* The Modal (background layer) */
+.modal {
+    display: none; 
+    position: fixed; 
+    z-index: 1000; 
+    left: 0;
+    top: 0;
+    width: 100%; 
+    height: 100%; 
+    overflow: hidden; 
+    background-color: rgba(0,0,0,0.6); 
+    opacity: 0; 
+}
+
+/* Modal Content Box */
+.modal-content {
+    background-color: #ffffff;
+    margin: 10% auto; 
+    padding: 30px;
+    border-radius: 12px;
+    width: 90%; 
+    max-width: 450px; 
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    position: relative;
+}
+
+/* The Close Button (X) */
+.close-button {
+    color: #aaa;
+    float: right;
+    font-size: 36px;
+    font-weight: bold;
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    cursor: pointer;
+}
+
+.close-button:hover, .close-button:focus {
+    color: #333;
+}
+
+/* Flower Image Styling */
+.flower-image {
+    width: 120px;
+    height: auto;
+    margin-bottom: 20px;
+    border-radius: 50%;
+    border: 3px solid #FFD700; 
+}
+
+.modal-body h1 {
+    color: #E67E22;
+    margin-top: 0;
+}
+
+/* --- ANIMATION STYLES --- */
+
+/* Modal Fade Transitions */
+.modal.show {
+    animation: fadeIn 0.3s forwards;
+}
+.modal.hide {
+    animation: fadeOut 0.3s forwards;
+}
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+@keyframes fadeOut {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}
+
+/* Styling for animated cats */
+.animated-cat {
+    position: fixed;
+    width: 100px; /* Adjust size here */
+    height: auto;
+    z-index: 1001; 
+    animation-duration: 6s; 
+    animation-iteration-count: infinite; /* LOOPING */
+    animation-timing-function: linear; 
+}
+
+/* Styling for animated flowers */
+.animated-flower {
+    position: fixed;
+    width: 70px; /* Adjust size here */
+    height: auto;
+    z-index: 1002; 
+    animation-duration: 4s; 
+    animation-iteration-count: infinite; /* LOOPING */
+    animation-timing-function: linear; 
+}
+
+/* Keyframes for Cat entering from Left (revised for continuous loop) */
+@keyframes catEnterLeft {
+    0% { transform: translateX(-150%) translateY(0) rotate(0deg); opacity: 0; } 
+    10% { opacity: 1; } 
+    90% { transform: translateX(100vw) translateY(0) rotate(10deg); opacity: 1; } 
+    100% { transform: translateX(100vw) translateY(0) rotate(0deg); opacity: 0; } 
+}
+
+/* Keyframes for Cat entering from Right (revised for continuous loop) */
+@keyframes catEnterRight {
+    0% { transform: translateX(150%) translateY(0) rotate(0deg); opacity: 0; } 
+    10% { opacity: 1; } 
+    90% { transform: translateX(-100%) translateY(0) rotate(-10deg); opacity: 1; } 
+    100% { transform: translateX(-100%) translateY(0) rotate(0deg); opacity: 0; }
+}
+
+/* Keyframes for the Flower animation (revised for continuous falling) */
+@keyframes flowerThrow {
+    0% {
+        transform: translate(0, -100px) rotate(0deg) scale(0.5);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    95% {
+        transform: translate(var(--endX-final), 100vh) rotate(var(--rotate-final)) scale(0.8); 
+        opacity: 1;
+    }
+    100% {
+        transform: translate(0, -100px) rotate(0deg) scale(0.5);
+        opacity: 0;
+    }
+}
